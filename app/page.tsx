@@ -47,7 +47,13 @@ export default function COGWebsite() {
     []
   );
 
-  const onChange = (key) => (e) => setForm((s) => ({ ...s, [key]: e.target.value }));
+type FormKey = "name" | "email" | "message";
+
+const onChange =
+  (key: FormKey) =>
+  (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+    setForm((s) => ({ ...s, [key]: e.target.value }));
+
 
   return (
     <div className="min-h-screen bg-black text-white">
